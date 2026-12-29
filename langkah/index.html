@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/Git-OTA/langkah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Langkah demi langkah - Update ESP32 lewat GitHub</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Langkah demi langkah";
+        var mkdocs_page_input_path = "langkah.md";
+        var mkdocs_page_url = "/Git-OTA/langkah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Update ESP32 lewat GitHub
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Langkah demi langkah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-0-buat-salinan-repo-ini">Langkah 0: buat salinan repo ini</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-1-led-berkedip">Langkah 1: LED berkedip</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-2-simpan-wi-fi-di-alat">Langkah 2: simpan Wi-Fi di alat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-3-led-berkedip-dan-wi-fi">Langkah 3: LED berkedip dan Wi-Fi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-4-program-yang-bisa-update-sendiri">Langkah 4: program yang bisa update sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-5-update-lewat-github">Langkah 5: update lewat GitHub</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-6-sengaja-dirusak">Langkah 6: sengaja dirusak</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Kenapa ditulis begitu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Update ESP32 lewat GitHub</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Langkah demi langkah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tutorial-dari-led-berkedip-sampai-update-lewat-github">Tutorial: dari LED berkedip sampai update lewat GitHub</h1>
+<p>Kita mulai dari program paling sederhana, lalu menambah satu hal di tiap langkah. Jangan lanjut sebelum langkah yang sekarang berhasil.</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Yang dikerjakan</th>
+<th>Lewat</th>
+<th>Tandanya berhasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>LED berkedip</td>
+<td>USB</td>
+<td>LED berkedip lambat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Simpan Wi-Fi di alat</td>
+<td>USB</td>
+<td>muncul <code>Wi-Fi tersimpan</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>LED berkedip dan Wi-Fi</td>
+<td>USB</td>
+<td>muncul <code>Wi-Fi tersambung</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pasang program yang bisa update sendiri, <code>v1.0</code></td>
+<td>USB</td>
+<td>muncul <code>v1.0: kedip</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ubah jadi kedip cepat, <code>v1.1</code></td>
+<td><strong>GitHub</strong></td>
+<td>LED berkedip cepat</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Coba versi rusak, <code>v1.2</code></td>
+<td><strong>GitHub</strong></td>
+<td>alat kembali ke <code>v1.1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-0-buat-salinan-repo-ini">Langkah 0: buat salinan repo ini</h2>
+<p>Klik <strong>Use this template</strong>, lalu <strong>Create a new repository</strong>. Beri nama <code>lampu_taman</code> dan pilih <strong>Public</strong>, karena alat mengunduh tanpa token. Setelah itu:</p>
+<pre><code class="language-bash">gh repo clone lampu_taman
+cd lampu_taman
+</code></pre>
+<p>Buka folder itu di VS Code. Di <code>platformio.ini</code>, sesuaikan <code>board</code> dengan board kalian.</p>
+<p>Semua perintah di bawah dijalankan dari folder <code>lampu_taman</code>. Di Windows, pakai Git Bash atau PowerShell.</p>
+<h2 id="langkah-1-led-berkedip">Langkah 1: LED berkedip</h2>
+<p>Belum ada Wi-Fi dan belum ada GitHub. Kita pastikan dulu board dan kabelnya beres.</p>
+<pre><code class="language-bash">cp tutorial/1_kedip.cpp src/main.cpp
+</code></pre>
+<p>Klik <strong>Upload</strong> di PlatformIO, lalu buka <strong>Serial Monitor</strong>. Hasilnya:</p>
+<pre><code>Kedip, jeda 1000 ms
+Kedip, jeda 1000 ms
+</code></pre>
+<p>LED-nya diam, tapi tulisannya muncul? Berarti pin-nya beda. Ganti angka di <code>#define LED 2</code>, di ketiga file dalam folder <code>tutorial</code>.</p>
+<h2 id="langkah-2-simpan-wi-fi-di-alat">Langkah 2: simpan Wi-Fi di alat</h2>
+<p>Repo-nya publik, jadi password Wi-Fi tidak boleh ada di program utama. Kita simpan langsung di memori alat, cukup sekali.</p>
+<ol>
+<li>Di folder <code>simpan_wifi</code>, salin <code>secrets.example.h</code> menjadi <code>secrets.h</code>, lalu isi nama dan password Wi-Fi.</li>
+<li>Buka <code>simpan_wifi.ino</code> di Arduino IDE, lalu upload.</li>
+<li>Buka Serial Monitor di 115200 dan tunggu tulisan <code>Wi-Fi tersimpan</code>. Belum muncul? Tekan tombol reset.</li>
+</ol>
+<p><code>secrets.h</code> sudah ada di <code>.gitignore</code>, jadi tidak ikut ter-commit. Mulai sekarang jangan pakai <strong>Erase Flash</strong>, karena Wi-Fi yang tersimpan ikut terhapus.</p>
+<h2 id="langkah-3-led-berkedip-dan-wi-fi">Langkah 3: LED berkedip dan Wi-Fi</h2>
+<pre><code class="language-bash">cp tutorial/2_wifi.cpp src/main.cpp
+</code></pre>
+<p>Upload lagi dari PlatformIO. Hasilnya:</p>
+<pre><code>Kedip, jeda 1000 ms, Wi-Fi tersambung
+</code></pre>
+<p>Perhatikan programnya: <code>WiFi.begin()</code> <strong>kosong</strong>, tanpa nama dan password. Alat memakai yang tersimpan di langkah 2.</p>
+<h2 id="langkah-4-program-yang-bisa-update-sendiri">Langkah 4: program yang bisa update sendiri</h2>
+<pre><code class="language-bash">cp tutorial/3_ota.cpp src/main.cpp
+</code></pre>
+<p>Di <code>src/ota.h</code>, ganti <code>USERNAME</code> dengan username GitHub kalian. Kalau nama repo-nya bukan <code>lampu_taman</code>, ganti juga.</p>
+<p>Tambahannya cuma tiga:</p>
+<table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Gunanya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include "ota.h"</code></td>
+<td>mengambil fungsi update</td>
+</tr>
+<tr>
+<td><code>sahkanFirmware(...)</code></td>
+<td>Wi-Fi tersambung berarti program baru dipakai terus. Kalau tidak, kembali ke versi lama</td>
+</tr>
+<tr>
+<td><code>cekUpdate()</code></td>
+<td>bertanya ke GitHub: ada versi yang lebih baru?</td>
+</tr>
+</tbody>
+</table>
+<p>Commit dan beri tag <strong>sebelum</strong> upload, karena nomor versi di alat diambil dari tag:</p>
+<pre><code class="language-bash">git add .
+git commit -m &quot;LED berkedip dan OTA&quot;
+git push
+git tag -a v1.0 -m &quot;Kedip lambat&quot;
+git push origin v1.0
+</code></pre>
+<p>Upload lewat USB. Ini upload USB yang terakhir. Hasilnya:</p>
+<pre><code>Terbaru di GitHub: tidak terjangkau
+v1.0: kedip, jeda 1000 ms
+</code></pre>
+<p><code>tidak terjangkau</code> di sini wajar, karena belum ada rilis resmi di repo kalian.</p>
+<h2 id="langkah-5-update-lewat-github">Langkah 5: update lewat GitHub</h2>
+<p>Mulai sekarang kabel USB cuma untuk listrik dan Serial Monitor. <strong>Jangan klik Upload.</strong></p>
+<ol>
+<li>Di <code>src/main.cpp</code>, ubah <code>#define JEDA 1000</code> menjadi <code>#define JEDA 200</code>.</li>
+<li>
+<p>Kirim sebagai versi baru:</p>
+<pre><code>git commit -am "Kedip lebih cepat"
+git push
+git tag -a v1.1 -m "Kedip lebih cepat"
+git push origin v1.1
+</code></pre>
+</li>
+<li>
+<p>Buka tab <strong>Actions</strong> di GitHub dan tunggu sampai centang hijau, sekitar satu menit. GitHub sedang mengompilasi program kalian dan membuat rilis percobaan.</p>
+</li>
+<li>
+<p>Jadikan rilis resmi:</p>
+<pre><code>gh release edit v1.1 --prerelease=false --latest
+</code></pre>
+</li>
+<li>
+<p>Tunggu 1 sampai 3 menit, karena alamat <code>latest</code> di GitHub tidak langsung berubah. Lalu tekan tombol <strong>reset</strong> di alat. Hasilnya:</p>
+<pre><code>Terbaru di GitHub: v1.1
+Versi baru: v1.1
+Terbaru di GitHub: v1.1
+v1.1: kedip, jeda 200 ms
+</code></pre>
+</li>
+</ol>
+<p>Mengunduh dan memasangnya sekitar 15 sampai 30 detik. Tulisan <code>ESP-ROM</code> dan <code>load:</code> yang muncul sesudahnya wajar, itu alat sedang menyala ulang.</p>
+<p>LED sekarang berkedip cepat, padahal kalian tidak mengklik Upload. Tanpa ditekan reset pun, alat mengecek sendiri tiap satu jam.</p>
+<p>Masih muncul versi lama atau <code>tidak terjangkau</code>? Tunggu satu menit, lalu reset lagi. Ini sering terjadi, walaupun di browser versi barunya sudah kelihatan.</p>
+<h2 id="langkah-6-sengaja-dirusak">Langkah 6: sengaja dirusak</h2>
+<p>Bagaimana kalau program barunya salah, padahal alatnya sudah di atas tiang? Kita coba.</p>
+<ol>
+<li>Di <code>src/main.cpp</code>, matikan baris Wi-Fi: <code>// WiFi.begin();</code></li>
+<li>Kirim sebagai <code>v1.2</code> dengan cara yang sama seperti langkah 5, sampai jadi rilis resmi. Lalu tekan reset.</li>
+<li>
+<p>Alat memasang <code>v1.2</code>, lalu diam sekitar 60 detik karena tidak bisa tersambung ke Wi-Fi. Setelah itu alat menyala ulang sendiri dan kembali ke <code>v1.1</code>:</p>
+<pre><code>Terbaru di GitHub: v1.2
+v1.1: kedip, jeda 200 ms
+</code></pre>
+<p><code>v1.2</code> tidak dipasang lagi, karena alat mencatat versi itu pernah dicoba.</p>
+</li>
+<li>
+<p>Hidupkan lagi baris <code>WiFi.begin();</code>, lalu kirim sebagai <code>v1.3</code>. Alat memasangnya seperti biasa.</p>
+</li>
+</ol>
+<p>Selesai. Kalian sudah punya alat yang bisa diperbarui dari jauh.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../persiapan/" class="btn btn-neutral float-left" title="Yang disiapkan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../cara-kerja/" class="btn btn-neutral float-right" title="Kenapa ditulis begitu">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/Git-OTA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../persiapan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../cara-kerja/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

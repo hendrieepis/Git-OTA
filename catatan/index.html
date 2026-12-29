@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/Git-OTA/catatan/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Catatan - Update ESP32 lewat GitHub</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Catatan";
+        var mkdocs_page_input_path = "catatan.md";
+        var mkdocs_page_url = "/Git-OTA/catatan/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Update ESP32 lewat GitHub
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../langkah/">Langkah demi langkah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cara-kerja/">Kenapa ditulis begitu</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Catatan</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#catatan">Catatan</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#isi-repo">Isi repo</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Update ESP32 lewat GitHub</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Catatan</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="catatan-dan-isi-repo">Catatan dan isi repo</h1>
+<h2 id="catatan">Catatan</h2>
+<ul>
+<li>Alatnya banyak? Pasang rilis percobaan di satu alat dulu lewat USB. Kalau sudah yakin, baru jadikan rilis resmi.</li>
+<li>Format tag harus <code>v1.2</code>: huruf v, angka, titik, angka.</li>
+<li>Alat hanya memasang versi yang <strong>lebih baru</strong>. Untuk membatalkan sebuah versi, buat tag baru dengan nomor lebih tinggi.</li>
+<li>Di program utama selalu pakai <code>WiFi.begin()</code> kosong. Kalau diisi nama dan password yang salah, Wi-Fi yang tersimpan ikut tertimpa.</li>
+<li>Program baru yang tidak bisa tersambung ke Wi-Fi dalam 60 detik dibatalkan, dan alat kembali ke versi lama. Yang diperiksa cuma Wi-Fi, bukan fungsi lampunya.</li>
+<li>Program yang macet total baru kembali ke versi lama setelah alatnya dimatikan lalu dinyalakan.</li>
+<li>Kompilasi di laptop gagal karena <code>intelhex</code> tidak ada? Buka terminal PlatformIO, lalu jalankan <code>pip install intelhex</code>.</li>
+<li>ESP32-S3 dengan Serial Monitor kosong: tambahkan <code>build_flags = -DARDUINO_USB_CDC_ON_BOOT=1</code> di <code>platformio.ini</code>.</li>
+<li>Pakai Arduino IDE? <code>ota.h</code> dan <code>akar.h</code> bisa dipakai juga. Tulis sendiri <code>#define VERSI "v1.0"</code> di baris paling atas, sebelum <code>#include "ota.h"</code>, dan samakan dengan tag-nya.</li>
+</ul>
+<p>Sudah diuji di M5StickS3 (ESP32-S3). Untuk ESP32 biasa baru diuji sampai kompilasi.</p>
+<p>Ini kode untuk video episode 11 di playlist <a href="https://www.youtube.com/playlist?list=PLVjcIQtGWufE">belajar-github</a>. Di video, contohnya lampu taman. Di sini kita mulai dari LED berkedip, supaya gampang dilihat.</p>
+<h2 id="isi-repo">Isi repo</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Isinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tutorial/</code></td>
+<td>program untuk langkah 1, 3, dan 4</td>
+</tr>
+<tr>
+<td><code>simpan_wifi/</code></td>
+<td>program kecil untuk menyimpan Wi-Fi, dipakai sekali</td>
+</tr>
+<tr>
+<td><code>src/main.cpp</code></td>
+<td>program utama, awalnya berisi contoh dari video</td>
+</tr>
+<tr>
+<td><code>src/ota.h</code></td>
+<td>mengecek, mengunduh, dan kembali ke versi lama</td>
+</tr>
+<tr>
+<td><code>src/akar.h</code></td>
+<td>sertifikat untuk memastikan servernya benar-benar GitHub</td>
+</tr>
+<tr>
+<td><code>versi.py</code></td>
+<td>mengisi nomor versi dari tag Git</td>
+</tr>
+<tr>
+<td><code>.github/workflows/rilis.yml</code></td>
+<td>membuat rilis setiap ada push tag</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../tantangan/" class="btn btn-neutral float-left" title="Tantangan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/Git-OTA" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
