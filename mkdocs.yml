@@ -1,0 +1,20 @@
+site_name: Update ESP32 lewat GitHub
+site_url: https://hendrieepis.github.io/Git-OTA/
+site_description: Update ESP32 lewat Wi-Fi dari GitHub Releases, tanpa kabel USB
+repo_url: https://github.com/hendrieepis/Git-OTA
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Yang disiapkan": persiapan.md
+  - "Langkah demi langkah": langkah.md
+  - "Kenapa ditulis begitu": cara-kerja.md
+  - "Tantangan": tantangan.md
+  - "Catatan": catatan.md
