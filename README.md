@@ -1,6 +1,64 @@
-# Update ESP32 lewat GitHub (OTA)
+# Lampunya di atas tiang, programnya salah. Harus naik lagi?
 
-Kode untuk video episode 11 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE). Alat mengecek rilis terbaru tiap satu jam. Kalau ada versi yang lebih baru, alat mengunduh, memasang, lalu menyala ulang.
+![Alat di atas tiang mengambil program baru dari GitHub, tanpa kabel](gambar/ota.png)
+
+Lampu taman sudah terpasang di atas tiang. Besoknya ketahuan: siang hari lampunya malah menyala.
+
+Perbaikannya cuma **satu angka**. Tapi kabel USB-nya satu meter, tiangnya empat meter. Lampunya ada sepuluh.
+
+Bagaimana kalau kalian cukup `git push` dari meja, lalu alatnya mengambil sendiri program barunya?
+
+## Kenapa ini menarik?
+
+- **Tidak perlu tangga dan kabel lagi.** USB cuma dipakai sekali, waktu pertama memasang.
+- **Tidak perlu punya server.** File programnya dititipkan di GitHub Releases.
+- **Versi rusak dibatalkan sendiri.** Program baru tidak bisa tersambung ke Wi-Fi? Alatnya kembali ke versi lama.
+- **Kalian tidak perlu ada di dekat alatnya.** Asal alatnya punya internet.
+
+## Masalahnya: salah kirim, alatnya bisa hilang kontak
+
+Mengirim program lewat Wi-Fi itu bagian gampangnya. Yang bikin deg-degan itu ini:
+
+- Unduhannya putus di tengah jalan. Alatnya masih hidup?
+- Program barunya ternyata salah, dan Wi-Fi-nya ikut mati. Bagaimana mengirim perbaikannya?
+- Ada sepuluh alat. Yang mana sudah versi baru?
+
+Kalau tiga hal ini tidak dipikirkan, ujung-ujungnya naik tangga juga.
+
+## Cara yang biasa dipakai
+
+| Cara | Bagusnya | Kurangnya |
+|---|---|---|
+| Kabel USB | paling sederhana | harus datang ke alatnya, satu per satu |
+| ArduinoOTA | sudah ada di Arduino, tanpa internet | biasanya laptop harus satu jaringan dengan alat |
+| Server sendiri | bebas diatur | servernya harus dibuat, dijaga, dan dibayar |
+| Layanan IoT siap pakai | tampilannya sudah jadi | ikut aturan dan batas layanannya |
+
+Alatnya cuma satu dan ada di meja? **Pakai kabel USB saja.** Cara di sini berguna kalau alatnya jauh atau banyak.
+
+## Idenya: alat yang bertanya, bukan kita yang mengirim
+
+```mermaid
+flowchart TD
+  A["Kalian push tag v1.1"] --> B["GitHub mengompilasi dan membuat rilis"]
+  B --> C["Alat bertanya tiap satu jam"]
+  C -->|ada yang baru| D["Unduh, pasang, menyala ulang"]
+  D -->|Wi-Fi tersambung| E["Versi baru dipakai terus"]
+  D -->|Wi-Fi gagal| F["Kembali ke versi lama"]
+```
+
+Di memori ESP32 ada dua tempat program. Versi baru ditulis di tempat yang kosong, versi lama tidak disentuh. Jadi kalau ada yang salah, masih ada jalan pulang.
+
+Penasaran? Kita mulai dari LED berkedip dulu.
+
+## Yang disiapkan
+
+- Board ESP32 dan kabel USB
+- VS Code dengan ekstensi PlatformIO, dan Arduino IDE (cuma untuk langkah 2)
+- Git dan [GitHub CLI](https://cli.github.com) (`gh`), sudah `gh auth login`
+- Wi-Fi 2,4 GHz. ESP32 biasa tidak bisa memakai 5 GHz.
+
+Belum pernah pakai Git? Baca dulu [Git-Mudah-Panduan-Praktis](https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis).
 
 ## Tutorial: dari LED berkedip sampai update lewat GitHub
 
@@ -14,15 +72,6 @@ Kita mulai dari program paling sederhana, lalu menambah satu hal di tiap langkah
 | 4 | Pasang program yang bisa update sendiri, `v1.0` | USB | muncul `v1.0: kedip` |
 | 5 | Ubah jadi kedip cepat, `v1.1` | **GitHub** | LED berkedip cepat |
 | 6 | Coba versi rusak, `v1.2` | **GitHub** | alat kembali ke `v1.1` |
-
-### Yang disiapkan
-
-- Board ESP32 dan kabel USB
-- VS Code dengan ekstensi PlatformIO, dan Arduino IDE (cuma untuk langkah 2)
-- Git dan [GitHub CLI](https://cli.github.com) (`gh`), sudah `gh auth login`
-- Wi-Fi 2,4 GHz. ESP32 biasa tidak bisa memakai 5 GHz.
-
-Belum pernah pakai Git? Baca dulu [Git-Mudah-Panduan-Praktis](https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis).
 
 ### Langkah 0: buat salinan repo ini
 
@@ -167,6 +216,25 @@ Bagaimana kalau program barunya salah, padahal alatnya sudah di atas tiang? Kita
 
 Selesai. Kalian sudah punya alat yang bisa diperbarui dari jauh.
 
+## Kenapa kodenya ditulis begitu?
+
+Semuanya ada di `src/ota.h`. Empat bagian ini yang membuat alatnya aman:
+
+| Kode | Kenapa perlu |
+|---|---|
+| `lebihBaru(baru, VERSI)` | tanpa ini, alat bisa memasang program yang sama berulang-ulang. Angkanya dibandingkan satu per satu, karena `v1.10` itu lebih baru dari `v1.9` |
+| `koneksi.setCACert(AKAR)` | memastikan servernya benar-benar GitHub. Kalau tidak dicek, orang lain bisa menyamar dan mengirim program palsu |
+| `verifyRollbackLater()` | supaya program baru tidak langsung dianggap berhasil. Kita yang memutuskan, setelah Wi-Fi tersambung |
+| `catatan.putString("dicoba", baru)` | versi yang pernah gagal diingat. Tanpa ini, alat memasang versi rusak yang sama tiap jam |
+
+## Tantangan: jadikan punya kalian
+
+1. **Mudah: lebih sering bertanya.** Di `src/main.cpp`, ganti `3600000UL` (satu jam) menjadi `600000UL` (10 menit). Kirim sebagai `v1.4`, tanpa kabel USB. Setelah alatnya memperbarui diri, dia akan bertanya tiap 10 menit.
+2. **Sedang: jadikan lampu taman.** Ganti kedipnya dengan lampu yang menyala jam 6 sore sampai jam 5 pagi. Keputusannya sudah ada dan sudah diuji di [unit-test-esp32](https://github.com/hendrieepis/unit-test-esp32).
+3. **Sulit: periksa lebih dari Wi-Fi.** Sekarang program baru dianggap sehat kalau Wi-Fi tersambung. Bagaimana kalau sensornya yang tidak terbaca? Tambahkan syaratnya di `sahkanFirmware(...)`.
+
+Berhasil? Ceritakan di [Issues](https://github.com/hendrieepis/Git-OTA/issues).
+
 ## Isi repo
 
 | File | Isinya |
@@ -192,3 +260,5 @@ Selesai. Kalian sudah punya alat yang bisa diperbarui dari jauh.
 - Pakai Arduino IDE? `ota.h` dan `akar.h` bisa dipakai juga. Tulis sendiri `#define VERSI "v1.0"` di baris paling atas, sebelum `#include "ota.h"`, dan samakan dengan tag-nya.
 
 Sudah diuji di M5StickS3 (ESP32-S3). Untuk ESP32 biasa baru diuji sampai kompilasi.
+
+Ini kode untuk video episode 11 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE). Di video, contohnya lampu taman. Di sini kita mulai dari LED berkedip, supaya gampang dilihat.
